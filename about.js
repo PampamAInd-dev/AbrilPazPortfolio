@@ -21,7 +21,7 @@ export function mountAbout() {
     chs.forEach((c, j) => { c.classList.toggle('on', j === i); c.classList.toggle('seen', j < i); });
     pics.forEach((p, j) => p.classList.toggle('on', j === i));
     cap.textContent = chs[i].dataset.cap;
-    count.textContent = `${String(i + 1).padStart(2, '0')} / ${String(chs.length).padStart(2, '0')}`;
+    if (count) count.textContent = `${String(i + 1).padStart(2, '0')} / ${String(chs.length).padStart(2, '0')}`;
   };
   let raf = 0;
   const update = () => {
