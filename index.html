@@ -235,6 +235,7 @@ dialog.proj[open]{animation:pin .45s var(--ease)}
 #thread .stop.on circle{fill:var(--g2);stroke:var(--g1);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--g1) 70%,transparent))}
 #thread .stop.on text{fill:#fff}
 #thread .stop.ch.on circle{fill:var(--g1)}
+@media (max-width:760px),(pointer:coarse){#thread .glow{display:none}#thread .tip,#thread .stop.on circle{filter:none}}
 .has-thread .head{position:relative;border-bottom-color:transparent}
 .has-thread .head::after{content:"";position:absolute;left:var(--stop-x,0);right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--g1),var(--g2) 25%,var(--line) 60%);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
 .has-thread section.reached .head::after{transform:scaleX(1)}
@@ -268,6 +269,7 @@ section.blk h2:not(.sr),.ph-head h3,.v-head h3{padding-bottom:.14em;margin-botto
 @keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .mail{background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow 7s ease-in-out infinite;font-size:clamp(64px,13vw,220px)!important}
 .mail em{-webkit-text-fill-color:var(--g1)}
+.mail em .arw{display:block;width:.82em;height:.82em;stroke:var(--g1);transform:translateY(.06em)}
 /* Índice: al pasar, una franja de color barre la fila */
 .index li{position:relative;overflow:hidden}
 .index li::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--g2) 30%,transparent),color-mix(in srgb,var(--g3) 14%,transparent) 60%,transparent);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease);pointer-events:none}
@@ -448,7 +450,7 @@ section.blk{padding-block:clamp(72px,8vw,128px)}
   <section class="blk contact" id="contacto" aria-labelledby="h-contacto">
     <div class="wrap">
       <div class="head"><h2 id="h-contacto">Contacto</h2></div>
-      <a class="mail" id="mailLink" href="mailto:pazabril773@gmail.com?subject=Contacto%20desde%20tu%20portfolio">Escribime<em aria-hidden="true">↗</em></a>
+      <a class="mail" id="mailLink" href="mailto:pazabril773@gmail.com?subject=Contacto%20desde%20tu%20portfolio">Escribime<em aria-hidden="true"><svg class="arw" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></em></a>
       <div class="links label">
         <a class="u" href="https://www.instagram.com/abrilpaz.ph/" target="_blank" rel="noopener">Instagram · @abrilpaz.ph</a>
         <a class="u" href="https://www.linkedin.com/in/abril-paz-67a662259/" target="_blank" rel="noopener">LinkedIn</a>
@@ -487,6 +489,10 @@ section.blk{padding-block:clamp(72px,8vw,128px)}
   .pmd-credit--oscuro .pmd-credit__logo--color{display:none}
   .pmd-credit--oscuro .pmd-credit__logo--blanco{display:block}
   .pmd-credit--oscuro .pmd-credit__link:focus-visible{outline-color:#8eb8da}
+  /* Portfolio Aby: el pie no queda flotando al pasarse de largo (rebote de iOS) */
+  html{overscroll-behavior-y:none}
+  .pmd-credit{box-shadow:0 60vh 0 60vh #111e42;position:relative;z-index:1}
+  :root[data-mode="light"] .pmd-credit{box-shadow:0 60vh 0 60vh #fbf6ee}
   /* Portfolio Aby: oscuro por defecto; en modo claro vuelve a la variante clara */
   :root[data-mode="light"] .pmd-credit--oscuro{background:#fbf6ee;border-top-color:#d5cdc3}
   :root[data-mode="light"] .pmd-credit--oscuro .pmd-credit__link{color:#6e5448}

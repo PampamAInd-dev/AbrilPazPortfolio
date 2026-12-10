@@ -139,8 +139,11 @@ export function mountThread({ reduce }) {
   addEventListener('scroll', queue, { passive: true });
   let t = 0;
   const rebuild = () => { clearTimeout(t); t = setTimeout(build, 120); };
-  new ResizeObserver(rebuild).observe(document.body);
-  addEventListener('resize', rebuild);
+  let lastBH = 0;
+  new ResizeObserver(() => { const bh = document.body.offsetHeight; if (Math.abs(bh - lastBH) > 1) { lastBH = bh; rebuild(); } }).observe(document.body);
+  // En el celular la barra del navegador cambia el alto al scrollear: solo rearmar si cambia el ancho.
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; rebuild(); } });
   document.fonts && document.fonts.ready.then(rebuild);
   reduce.addEventListener('change', update);
   build();

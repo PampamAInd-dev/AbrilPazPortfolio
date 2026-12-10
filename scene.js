@@ -95,8 +95,8 @@ export async function mountScene({ canvas, hero, tag, prints, bySlug, reduce, on
     const w = hero.clientWidth, h = hero.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = isPhone() ? 40 : 19.5;
-    if (isPhone()) { camera.position.set(4.2, 2.4, 9.4); camera.lookAt(look.x, look.y - 0.45, look.z); } else { camera.position.set(3.6, 2.15, 7.4); camera.lookAt(look); }
+    camera.fov = isPhone() ? 31 : 19.5;                 // en el celular las fundas van más grandes
+    if (isPhone()) { camera.position.set(4.0, 2.2, 8.8); camera.lookAt(look.x + 0.85, look.y - 1.0, look.z + 0.15); } else { camera.position.set(3.6, 2.15, 7.4); camera.lookAt(look); }
     camera.updateProjectionMatrix();
     if (!running) render();
   }
