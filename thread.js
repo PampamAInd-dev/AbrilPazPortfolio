@@ -21,7 +21,15 @@ export function mountThread({ reduce }) {
   const stops = el('g', { class: 'stops' });
   const tip = el('circle', { r: 4.5, class: 'tip' });
   svg.append(rail, glow, path, stops, tip);
-  document.body.prepend(svg);
+  // En el celular el trazo no se redibuja: la línea entera queda pintada una sola vez en su propia
+  // capa y se va destapando con una caja que crece (mucho más liviano para Safari en iPhone).
+  const lite = matchMedia('(max-width:760px),(pointer:coarse)');
+  const clip = document.createElement('div'); clip.id = 'threadClip'; clip.setAttribute('aria-hidden', 'true');
+  const svg2 = el('svg'); const path2 = el('path', { class: 'line' }); svg2.append(path2); clip.append(svg2);
+  document.body.prepend(clip, svg);
+  const setLite = () => document.documentElement.classList.toggle('thread-lite', lite.matches);
+  setLite(); lite.addEventListener('change', () => { setLite(); shownY = null; queue(); });
+  let shownY = null;
   document.documentElement.classList.add('has-thread');
 
   const sections = ['trabajo', 'video', 'sobre', 'contacto'].map(id => document.getElementById(id));
@@ -92,7 +100,8 @@ export function mountThread({ reduce }) {
     const ty = mr.bottom + scrollY + 14, tx = ar.left + scrollX + ar.width / 2;
     line(ty - rr);
     d += `Q${x},${ty} ${x + rr},${ty}L${tx},${ty}`;
-    [path, glow, rail].forEach(p => p.setAttribute('d', d));
+    [path, glow, rail, path2].forEach(p => p.setAttribute('d', d));
+    svg2.setAttribute('width', W); svg2.setAttribute('height', H); svg2.style.height = H + 'px';
 
     stops.replaceChildren(...nodes.map(n => {
       const gEl = el('g', { class: n.chapter != null ? 'stop ch' : 'stop', transform: `translate(${n.x},${n.y})` });
@@ -122,9 +131,19 @@ export function mountThread({ reduce }) {
     raf = 0;
     if (!samples.length) return;
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-    const s = reduce.matches || atEnd ? samples[samples.length - 1] : lengthAt(scrollY + innerHeight * 0.62);
+    const last = samples[samples.length - 1];
+    let s = reduce.matches || atEnd ? last : lengthAt(scrollY + innerHeight * 0.62);
+    if (lite.matches) {
+      // la punta sigue al scroll con un poco de suavizado, así no salta con la inercia del iPhone
+      const ty = s ? s[2] : samples[0][2] - 1;
+      if (shownY == null || reduce.matches || Math.abs(ty - shownY) > 1500) shownY = ty;
+      else shownY += (ty - shownY) * 0.28;
+      if (Math.abs(ty - shownY) > 0.5) raf = requestAnimationFrame(update); else shownY = ty;
+      if (shownY !== ty) s = shownY < samples[0][2] ? null : lengthAt(shownY);
+      clip.style.height = s ? `${Math.round(s === last ? s[2] + 6 : s[2])}px` : '0px';
+    }
     if (!s) { path.style.strokeDashoffset = glow.style.strokeDashoffset = total; tip.style.opacity = 0; nodes.forEach(n => n.el.classList.remove('on')); return; }
-    path.style.strokeDashoffset = glow.style.strokeDashoffset = total - s[0];
+    if (!lite.matches) path.style.strokeDashoffset = glow.style.strokeDashoffset = total - s[0];
     tip.setAttribute('cx', s[1]); tip.setAttribute('cy', s[2]);
     tip.style.opacity = s[0] > 0 ? 1 : 0;
     nodes.forEach(n => n.el.classList.toggle('on', s[2] >= n.y - 1));

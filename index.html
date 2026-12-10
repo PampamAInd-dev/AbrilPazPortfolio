@@ -235,7 +235,12 @@ dialog.proj[open]{animation:pin .45s var(--ease)}
 #thread .stop.on circle{fill:var(--g2);stroke:var(--g1);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--g1) 70%,transparent))}
 #thread .stop.on text{fill:#fff}
 #thread .stop.ch.on circle{fill:var(--g1)}
+#threadClip{display:none}
 @media (max-width:760px),(pointer:coarse){#thread .glow{display:none}#thread .tip,#thread .stop.on circle{filter:none}}
+.thread-lite #thread .line{display:none}
+.thread-lite #threadClip{display:block;position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;pointer-events:none;z-index:0}
+.thread-lite #threadClip svg{display:block;width:100%;will-change:transform;transform:translateZ(0)}
+.thread-lite #threadClip path{fill:none;stroke-linecap:round;stroke:url(#threadGrad);stroke-width:2}
 .has-thread .head{position:relative;border-bottom-color:transparent}
 .has-thread .head::after{content:"";position:absolute;left:var(--stop-x,0);right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--g1),var(--g2) 25%,var(--line) 60%);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
 .has-thread section.reached .head::after{transform:scaleX(1)}
